@@ -17,7 +17,7 @@ For every [[bin]] in cancho.toml:
 3. pass 2: derive again with the new generated file and require the same
    report -- the fixed point;
 4. require every derived label to be within the tool's ceiling in tools.toml,
-   `bounded` to be true and no foreign symbol.
+   what the report is unbounded by to be exactly its `unbounded_by` (none when it has no such entry), and no foreign symbol.
 
     python3 scripts/manifest.py            # regenerate, then check
     python3 scripts/manifest.py --check    # change nothing; exit 1 on drift
@@ -158,8 +158,13 @@ def gate(tool, authority, ceilings):
         for text in sorted(allowed - base_row()):
             if not reasons.get(text.split("(")[0]):
                 problems.append("%s: %s is allowed beyond the base row and has no reason in [%s.reasons] of tools.toml" % (tool, text, tool))
-    if not authority.get("bounded", False):
-        problems.append("%s: bounded is false" % tool)
+    # what the compiler says the report is unbounded by is held exactly (since compiler 0.1.1, as cancho-gateway's scripts/authority.py does):
+    # one label more fails, and so does a ceiling that still names a label the program has since narrowed
+    found = sorted(authority.get("unbounded_by", []))
+    if found != sorted(ceiling.get("unbounded_by", [])):
+        problems.append("%s: the report is unbounded by %s, and the ceiling says %s" % (tool, found, sorted(ceiling.get("unbounded_by", []))))
+    if authority.get("bounded", False) != (not found):
+        problems.append("%s: bounded is %s with unbounded_by %s" % (tool, authority.get("bounded"), found))
     if authority.get("foreign_symbols"):
         problems.append("%s: foreign symbols %s" % (tool, authority["foreign_symbols"]))
     # a server names `net_in` and `clock` in its ceiling, each with a reason (checked above); every other tool still may not hold them

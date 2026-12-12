@@ -1,6 +1,8 @@
 {
-  "bounded": true,
-  "unbounded_by": [],
+  "bounded": false,
+  "unbounded_by": [
+    "net_in(\"\")"
+  ],
   "effects": [
     "args",
     "clock",
@@ -60,7 +62,8 @@
     {
       "name": "fs_read",
       "argument": "",
-      "bounded": true
+      "bounded": true,
+      "confinement": "lexical"
     },
     {
       "name": "heap",
@@ -75,7 +78,7 @@
     {
       "name": "net_in",
       "argument": "",
-      "bounded": true
+      "bounded": false
     },
     {
       "name": "poll",
@@ -128,6 +131,7 @@
     "block_width",
     "body",
     "bool_of_text",
+    "braces",
     "built",
     "bytes",
     "bytes_equal",
@@ -143,6 +147,7 @@
     "category_entry",
     "category_total",
     "catplace",
+    "ceil_int",
     "ceiling",
     "ceiling_categories",
     "ceiling_cells",
@@ -321,6 +326,7 @@
     "extra",
     "extra",
     "extra_len",
+    "extra_open",
     "fabs",
     "fail",
     "failed",
@@ -354,6 +360,7 @@
     "first_bad",
     "first_bad_score",
     "first_empty",
+    "first_is_param",
     "first_non_finite",
     "first_ordered_kind",
     "first_ordered_model",
@@ -386,6 +393,7 @@
     "get32",
     "get64",
     "gini_decrease",
+    "grisu",
     "guarantee_keys",
     "guarantees_has",
     "has",
@@ -573,6 +581,7 @@
     "lower",
     "lower_byte",
     "lshr64",
+    "lsr",
     "majority_of",
     "make",
     "make_nullable",
@@ -670,6 +679,7 @@
     "most_params",
     "most_reported",
     "mul128",
+    "mul_f",
     "na_of",
     "name",
     "name",
@@ -726,6 +736,7 @@
     "op_openapi",
     "op_predict_batch",
     "op_predict_one",
+    "open_brace",
     "operand_count",
     "operand_count",
     "operand_head",
@@ -742,6 +753,7 @@
     "out_of_range",
     "out_of_range",
     "output_size",
+    "outranks",
     "own_alternatives",
     "padk",
     "param",
@@ -866,6 +878,7 @@
     "section_steps",
     "section_strings",
     "seek",
+    "segment_rank",
     "sentences",
     "sha256_state_len",
     "sha_of",
@@ -896,6 +909,7 @@
     "slow_decimal",
     "source_word",
     "spec_of",
+    "specificity",
     "start",
     "starts_with",
     "stat",
@@ -995,6 +1009,7 @@
     "type_of",
     "type_of",
     "type_word",
+    "ult",
     "undecided",
     "under",
     "uneven_neighbours",
@@ -1037,7 +1052,5 @@
     "words_of",
     "wpc"
   ],
-  "folded_operators": 328,
-  "folded_calls": 0,
-  "functions": 1555
+  "functions": 1572
 }
