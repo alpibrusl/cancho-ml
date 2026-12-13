@@ -38,6 +38,9 @@ io_read = "predict reads the CSV from standard input for the operand - or no ope
 # ceiling here does not name them with a reason.
 [ml-serve]
 schema = "ml"
+# `unbounded_by`: the labels the compiler says make the report unbounded, held exactly by scripts/manifest.py. The port is a run-time value, so the
+# program holds `net_in` unnarrowed, as it always did; since 0.1.1 the compiler says so (`"bounded": false`), and before it did not.
+unbounded_by = ["net_in(\"\")"]
 allow = ["args", "clock", "conn_accept", "conn_read", "conn_write", "dir_read", "err_write", "file_read", "fs_read(\"\")", "heap", "io_write", "net_in(\"\")", "poll"]
 
 [ml-serve.reasons]
